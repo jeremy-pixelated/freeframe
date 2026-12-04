@@ -1,12 +1,9 @@
 'use client'
 
+import { useParams } from 'next/navigation'
 import { InviteAccept } from '@/components/auth/invite-accept'
 
-interface InvitePageProps {
-  params: { token: string }
-}
-
-export default function InvitePage({ params }: InvitePageProps) {
-  const { token } = params
+export default function InvitePage() {
+  const { token } = useParams<{ token: string }>()
   return <InviteAccept token={token} />
 }

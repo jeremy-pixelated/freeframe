@@ -15,6 +15,8 @@ vi.mock('@/components/shared/branding-provider', async (importOriginal) => ({
   useEnsureBranding: () => {},
 }))
 
+vi.mock('next/navigation', () => ({ useParams: () => ({ token: 't' }) }))
+
 import SharePage from '../[token]/page'
 
 describe('the share-link password gate', () => {
@@ -34,7 +36,7 @@ describe('the share-link password gate', () => {
   afterEach(() => { vi.unstubAllGlobals() })
 
   it('sizes its autofocused input at the 16px iOS zoom threshold, compact only under a hover query', async () => {
-    render(<SharePage params={{ token: 't' }} />)
+    render(<SharePage />)
 
     const input = await screen.findByPlaceholderText('Enter password…')
     const classes = input.className.split(/\s+/)

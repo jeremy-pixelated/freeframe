@@ -1,6 +1,7 @@
 'use client'
 
 import * as React from 'react'
+import { useParams } from 'next/navigation'
 import {
   Lock,
   AlertTriangle,
@@ -242,12 +243,8 @@ function ErrorState({ expired }: ErrorStateProps) {
 // ShareReviewScreen the folder path does, so they had no reachable caller left
 // (#117, #123).
 
-export default function SharePage({
-  params,
-}: {
-  params: { token: string }
-}) {
-  const { token } = params
+export default function SharePage() {
+  const { token } = useParams<{ token: string }>()
 
   type PageState =
     | { stage: 'loading' }

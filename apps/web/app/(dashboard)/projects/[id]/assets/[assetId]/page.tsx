@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
-import { useRouter, usePathname, useSearchParams } from 'next/navigation'
+import { useParams, useRouter, usePathname, useSearchParams } from 'next/navigation'
 import useSWR from 'swr'
 import { ReviewProvider, useReview } from '@/components/review/review-provider'
 import { VideoPlayer } from '@/components/review/video-player'
@@ -738,12 +738,8 @@ function ReviewScreenInner({ projectId }: { projectId: string }) {
   )
 }
 
-export default function ReviewPage({
-  params,
-}: {
-  params: { id: string; assetId: string }
-}) {
-  const { id: projectId, assetId } = params
+export default function ReviewPage() {
+  const { id: projectId, assetId } = useParams<{ id: string; assetId: string }>()
 
   return (
     <ReviewProvider assetId={assetId}>

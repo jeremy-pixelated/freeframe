@@ -40,6 +40,7 @@ const { assetsByFolder, swrKeys, viewState } = vi.hoisted(() => ({
 }))
 
 vi.mock('next/navigation', () => ({
+  useParams: () => ({ id: 'p1', assetId: 'a2' }),
   useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
   usePathname: () => '/projects/p1/assets/a2',
   useSearchParams: () => new URLSearchParams(),
@@ -138,7 +139,7 @@ vi.mock('@/components/review/compare/compare-overlay', () => ({ CompareOverlay: 
 import ReviewPage from '../page'
 
 function renderPage() {
-  return render(<ReviewPage params={{ id: 'p1', assetId: 'a2' }} />)
+  return render(<ReviewPage />)
 }
 
 const defaultRootAssets = [{ id: 'a1' }, asset, { id: 'a3' }]
